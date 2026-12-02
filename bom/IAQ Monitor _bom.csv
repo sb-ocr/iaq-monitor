@@ -1,12 +1,12 @@
-Qty, Part, Link
-1, "Assembled Controller Board" , https://github.com/sb-ocr/iaq-monitor/tree/main/pcbs/main%20controller
-1, "Assembled 24P Connector Board", https://github.com/sb-ocr/iaq-monitor/tree/main/pcbs/connector%20board%20%2824%20pins%29
-1, "24 Position FFC Cable 0.020inch (0.50mm) 1.969inch", Digikey: 2073-05-24-A-0050-A-4-06-4-T-ND
-1, "Sensirion SEN66 Module", Digikey: 1649-SEN66-SIN-T-ND
-2, "GHR-06V-S6 JST Connector", Digikey: 455-1596-ND
-6, "Pre-crimped 28 AWG JST cable 2.00inch (50.80mm)", Digikey: 455-3072-ND
-1, "3.7inch e-Paper Display", https://www.waveshare.com/3.7inch-e-paper.htm
-7, "M3 x 4 Heat-Set Inserts ", https://geni.us/s0GG2
-2, "M3 x 6 Hexagon Socket Head Cap Screw", https://geni.us/ncMxqyo
-2, "M3 x 8 Hexagon Socket Head Cap Screw", https://geni.us/ncMxqyo
-3, "M3 x 12 Hexagon Socket Head Cap Screw", https://geni.us/ncMxqyo
+Qty,Part,Link
+1,Assembled Controller Board,https://github.com/sb-ocr/iaq-monitor/tree/main/pcbs/main%20controller
+1,Assembled 24P Connector Board,https://github.com/sb-ocr/iaq-monitor/tree/main/pcbs/connector%20board%20%2824%20pins%29
+1,24 Position FFC Cable 0.020inch (0.50mm) 1.969inch,Digikey: 2073-05-24-A-0050-A-4-06-4-T-ND
+1,Sensirion SEN66 Module,Digikey: 1649-SEN66-SIN-T-ND
+2,GHR-06V-S6 JST Connector,Digikey: 455-1596-ND
+6,Pre-crimped 28 AWG JST cable 2.00inch (50.80mm),Digikey: 455-3072-ND
+1,3.7inch e-Paper Display,https://www.waveshare.com/3.7inch-e-paper.htm
+7,M3 x 4 Heat-Set Inserts,https://geni.us/s0GG2
+2,M3 x 6 Hexagon Socket Head Cap Screw,https://geni.us/ncMxqyo
+2,M3 x 8 Hexagon Socket Head Cap Screw,https://geni.us/ncMxqyo
+3,M3 x 12 Hexagon Socket Head Cap Screw,https://geni.us/ncMxqyo
