@@ -1,0 +1,145 @@
+title: Air Quality Monitor
+views:
+- title: Live
+  path: live
+  icon: mdi:chart-line
+  type: sections
+  max_columns: 3
+  dense_section_placement: false
+  header:
+    layout: responsive
+    card:
+      type: markdown
+      text_only: true
+      content: |-
+        {% set quality = states('sensor.aq_monitor_air_quality_status') %}
+        {% set status_palette = {
+          "Good": ["#182b29", "#36534a", "#a9cbb9"],
+          "Moderate": ["#31291f", "#5d4a34", "#d9bc8d"],
+          "Poor": ["#292438", "#4c4162", "#c5b5dc"],
+          "Hazardous": ["#34242a", "#62424b", "#e0aeb2"],
+          "Unavailable": ["#202a3b", "#3b4d66", "#afc2dd"]
+        } %}
+        {% if quality in status_palette or quality == 'Warming up' %}
+        {% set status_label = quality %}
+        {% else %}
+        {% set status_label = 'No data' %}
+        {% endif %}
+        {% set palette = status_palette.get(status_label, ["#202936", "#3d4b60", "#bdc8d7"]) %}
+        {% set pill_width = 50 + (status_label | length) * 9 %}
+        {% set pill_svg -%}
+        <svg xmlns="http://www.w3.org/2000/svg" width="{{ pill_width }}" height="36" viewBox="0 0 {{ pill_width }} 36"><rect x="0.5" y="0.5" width="{{ pill_width - 1 }}" height="35" rx="17.5" fill="{{ palette[0] }}" stroke="{{ palette[1] }}"/><circle cx="18" cy="18" r="4" fill="{{ palette[2] if status_label in status_palette else 'none' }}" stroke="{{ palette[2] }}" stroke-width="1.5"/><text x="33" y="18" dominant-baseline="middle" fill="{{ palette[2] }}" font-family="system-ui,Arial,sans-serif" font-size="16" font-weight="600">{{ status_label | e }}</text></svg>
+        {%- endset %}
+        # Air Quality Monitor
+
+        <img src="data:image/svg+xml;base64,{{ pill_svg | base64_encode }}" alt="{{ status_label | e }}" width="{{ pill_width }}" height="36"/>
+  sections:
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_co2
+      name: CO₂ · Carbon dioxide
+      icon: mdi:molecule-co2
+      color: '#57d8e8'
+      unit: ppm
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_voc_index
+      name: VOC · Volatile organic compounds
+      icon: mdi:air-filter
+      color: '#b69aff'
+      unit: index
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_pm2_5
+      name: PM2.5 · Particles ≤2.5 µm
+      icon: mdi:blur
+      color: '#ffc778'
+      unit: µg/m³
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    column_span: 3
+    cards:
+    - type: history-graph
+      title: Particulate matter · size comparison
+      hours_to_show: 2
+      min_y_axis: 0
+      fit_y_data: true
+      expand_legend: true
+      logarithmic_scale: false
+      grid_options:
+        columns: full
+        rows: 7
+      entities:
+      - entity: sensor.aq_monitor_pm1
+        name: PM1
+        color: '#5cdbad'
+      - entity: sensor.aq_monitor_pm2_5
+        name: PM2.5
+        color: '#ffc778'
+      - entity: sensor.aq_monitor_pm4
+        name: PM4
+        color: '#83b2ff'
+      - entity: sensor.aq_monitor_pm10
+        name: PM10
+        color: '#ff9a85'
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_temperature
+      name: Temperature
+      icon: mdi:thermometer
+      color: '#f2cd76'
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_humidity
+      name: Relative humidity
+      icon: mdi:water-percent
+      color: '#70c8ff'
+      unit: '% RH'
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
+  - type: grid
+    cards:
+    - type: sensor
+      entity: sensor.aq_monitor_nox_index
+      name: NOx · Nitrogen oxides index
+      icon: mdi:molecule
+      color: '#f68cba'
+      unit: index
+      graph: line
+      detail: 2
+      hours_to_show: 2
+      grid_options:
+        columns: 12
+        rows: 4
